@@ -1,15 +1,12 @@
-import { useContext, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import { useMutation } from "@apollo/client/react";
 import { Button, Form } from "semantic-ui-react";
 
 import { useForm } from "../utils/hooks";
-import { AuthContext } from "../context/auth";
-import { REGISTER_USER_MUTATION } from "../utils/graphql";
+import ResendVerification from "../components/ResendVerification";
+import { REGISTER_USER_MUTATION, getFieldErrors } from "../utils/graphql";
 
 const Register = () => {
-  const navigate = useNavigate();
-  const authContext = useContext(AuthContext);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -22,19 +19,42 @@ const Register = () => {
 
   const [errors, setErrors] = useState({});
 
-  const [addUser, { loading }] = useMutation(REGISTER_USER_MUTATION, {
-    update(proxy, result) {
-      authContext.login(result.data.register);
-      navigate("/");
-    },
+  const [addUser, { loading, data }] = useMutation(REGISTER_USER_MUTATION, {
     onError(error) {
-      setErrors(error.errors[0].extensions.errors);
+      setErrors(getFieldErrors(error));
     },
     variables: values,
   });
 
   function registerUser() {
     addUser();
+  }
+
+  if (data) {
+    const { username, email, emailSent } = data.register;
+    return (
+      <div className="form-container auth-container">
+        <div className="auth-form auth-notice">
+          <h1 className="auth-title">
+            {emailSent ? "Check your email" : "Account created"}
+          </h1>
+          <p>
+            {emailSent ? (
+              <>
+                We sent a verification link to <strong>{email}</strong>. Open it
+                to finish registering, then log in.
+              </>
+            ) : (
+              <>
+                We couldn't send the verification email to{" "}
+                <strong>{email}</strong>. Try again in a minute.
+              </>
+            )}
+          </p>
+          <ResendVerification username={username} />
+        </div>
+      </div>
+    );
   }
 
   return (

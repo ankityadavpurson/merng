@@ -27,6 +27,11 @@ const typeDefs = `
     username: String!
     createdAt: String!
   }
+  type RegisterResult {
+    username: String!
+    email: String!
+    emailSent: Boolean!
+  }
   input RegisterInput {
     username: String!
     password: String!
@@ -38,7 +43,9 @@ const typeDefs = `
     getPost(postId: ID!): Post
   }
   type Mutation {
-    register(registerInput: RegisterInput): User!
+    register(registerInput: RegisterInput): RegisterResult!
+    verifyEmail(token: String!): Boolean!
+    resendVerificationEmail(username: String!): Boolean!
     login(username: String!, password: String!): User!
     createPost(body: String!): Post!
     deletePost(postId: ID!): String!

@@ -13,27 +13,26 @@ function MenuBar({ theme, onThemeToggle }) {
 
   const handleItemClick = (_e, { name }) => setActiveItem(name);
 
+  const brand = (
+    <Menu.Item
+      name="home"
+      className="brand"
+      active={!authContext.user && activeItem === "home"}
+      onClick={handleItemClick}
+      as={Link}
+      to="/"
+    >
+      Open Post
+    </Menu.Item>
+  );
+
   const menubar = authContext.user ? (
     <Menu pointing secondary size="massive" color="teal">
-      <Menu.Item name={authContext.user.username} active as={Link} to="/" />
-      <Menu.Menu position="right">
-        <Menu.Item
-          name="theme-toggle"
-          onClick={onThemeToggle}
-          aria-label="Toggle theme"
-        >
-          <Icon name={isDarkTheme ? "sun" : "moon"} />
-          {isDarkTheme ? "Light" : "Dark"}
-        </Menu.Item>
-        <Menu.Item name="logout" onClick={authContext.logout} />
-      </Menu.Menu>
-    </Menu>
-  ) : (
-    <Menu pointing secondary size="massive" color="teal">
+      {brand}
       <Menu.Item
-        name="home"
-        active={activeItem === "home"}
-        onClick={handleItemClick}
+        name={authContext.user.username}
+        className="username"
+        active
         as={Link}
         to="/"
       />
@@ -44,7 +43,22 @@ function MenuBar({ theme, onThemeToggle }) {
           aria-label="Toggle theme"
         >
           <Icon name={isDarkTheme ? "sun" : "moon"} />
-          {isDarkTheme ? "Light" : "Dark"}
+          <span className="theme-label">{isDarkTheme ? "Light" : "Dark"}</span>
+        </Menu.Item>
+        <Menu.Item name="logout" onClick={authContext.logout} />
+      </Menu.Menu>
+    </Menu>
+  ) : (
+    <Menu pointing secondary size="massive" color="teal">
+      {brand}
+      <Menu.Menu position="right">
+        <Menu.Item
+          name="theme-toggle"
+          onClick={onThemeToggle}
+          aria-label="Toggle theme"
+        >
+          <Icon name={isDarkTheme ? "sun" : "moon"} />
+          <span className="theme-label">{isDarkTheme ? "Light" : "Dark"}</span>
         </Menu.Item>
         <Menu.Item
           name="login"

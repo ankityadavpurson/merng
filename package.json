@@ -1,5 +1,5 @@
 {
-  "name": "merng",
+  "name": "open-post",
   "version": "1.0.0",
   "main": "index.js",
   "license": "MIT",
@@ -14,8 +14,8 @@
   "dependencies": {
     "@apollo/server": "^5.5.1",
     "@as-integrations/express5": "^1.1.2",
-    "cors": "^2.8.5",
     "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
     "express": "^5.3.0",
     "graphql": "^16.14.2",
     "jsonwebtoken": "^9.0.3",

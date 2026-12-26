@@ -5,7 +5,8 @@ import { Button, Form } from "semantic-ui-react";
 
 import { useForm } from "../utils/hooks";
 import { AuthContext } from "../context/auth";
-import { LOGIN_USER_MUTATION } from "../utils/graphql";
+import ResendVerification from "../components/ResendVerification";
+import { LOGIN_USER_MUTATION, getFieldErrors } from "../utils/graphql";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -18,6 +19,7 @@ const Login = () => {
   });
 
   const [errors, setErrors] = useState({});
+  const [unverifiedUsername, setUnverifiedUsername] = useState(null);
 
   const [loginUser, { loading }] = useMutation(LOGIN_USER_MUTATION, {
     update(proxy, result) {
@@ -25,8 +27,10 @@ const Login = () => {
       navigate("/");
     },
     onError(error) {
-      console.log({ error });
-      setErrors(error.errors[0].extensions.errors);
+      setErrors(getFieldErrors(error));
+      setUnverifiedUsername(
+        error.errors?.[0]?.extensions?.emailNotVerified ? values.username : null
+      );
     },
     variables: values,
   });
@@ -81,6 +85,12 @@ const Login = () => {
             ))}
           </ul>
         </div>
+      )}
+      {unverifiedUsername && (
+        <ResendVerification
+          key={unverifiedUsername}
+          username={unverifiedUsername}
+        />
       )}
     </div>
   );
