@@ -11,6 +11,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import SinglePost from "./pages/SinglePost";
+import VerifyEmail from "./pages/VerifyEmail";
 import AuthRoute from "./utils/auth-route";
 
 const THEME_STORAGE_KEY = "themePreference";
@@ -84,6 +85,7 @@ function App() {
               path="/register"
               element={<AuthRoute component={Register} />}
             />
+            <Route path="/verify-email" element={<VerifyEmail />} />
             <Route path="/posts/:postId" element={<SinglePost />} />
           </Routes>
         </Container>

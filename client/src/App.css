@@ -78,6 +78,17 @@ body {
   margin-top: 0.75rem !important;
 }
 
+.auth-notice {
+  color: var(--app-text);
+  text-align: center;
+}
+
+.auth-resend {
+  margin-top: 0.75rem;
+  color: var(--app-text);
+  text-align: center;
+}
+
 .create-post-error {
   padding: 5px !important;
   margin-top: 5px !important;

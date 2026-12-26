@@ -25,12 +25,28 @@ export const REGISTER_USER_MUTATION = gql`
         confirmPassword: $confirmPassword
       }
     ) {
-      id
       username
-      token
+      email
+      emailSent
     }
   }
 `;
+
+export const VERIFY_EMAIL_MUTATION = gql`
+  mutation verifyEmail($token: String!) {
+    verifyEmail(token: $token)
+  }
+`;
+
+export const RESEND_VERIFICATION_MUTATION = gql`
+  mutation resendVerificationEmail($username: String!) {
+    resendVerificationEmail(username: $username)
+  }
+`;
+
+// Falls back to the plain message for network errors, which have no field errors
+export const getFieldErrors = (error) =>
+  error.errors?.[0]?.extensions?.errors || { general: error.message };
 
 export const FETCH_POSTS_QUERY = gql`
   {
