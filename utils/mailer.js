@@ -36,9 +36,9 @@ module.exports.sendVerificationEmail = async (email, token) => {
       body: JSON.stringify({
         from: MAIL_FROM,
         to: [email],
-        subject: "Verify your email",
-        text: `Confirm your email address to finish registering:\n\n${link}\n\nThis link expires in 24 hours. If you didn't register, ignore this email.`,
-        html: `<p>Confirm your email address to finish registering:</p><p><a href="${link}">Verify my email</a></p><p>This link expires in 24 hours. If you didn't register, ignore this email.</p>`,
+        subject: "Verify your email for Open Post",
+        text: `Confirm your email address to finish registering for Open Post:\n\n${link}\n\nThis link expires in 24 hours. If you didn't register, ignore this email.`,
+        html: `<p>Confirm your email address to finish registering for Open Post:</p><p><a href="${link}">Verify my email</a></p><p>This link expires in 24 hours. If you didn't register, ignore this email.</p>`,
       }),
       // Registration waits for the email, so fail fast if Resend is unreachable
       signal: AbortSignal.timeout(10000),

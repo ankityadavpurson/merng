@@ -439,3 +439,37 @@ body {
 [data-theme="dark"] .ui.basic.red.buttons .button {
   color: #ff6b6b !important;
 }
+
+.ui.menu .brand.item {
+  font-weight: 700;
+}
+
+/* On phones, keep the menu on one row: icon-only theme toggle, long usernames cut short */
+@media only screen and (max-width: 767px) {
+  .ui.menu .theme-label {
+    display: none;
+  }
+
+  .ui.secondary.pointing.menu .item > i.icon {
+    margin-right: 0;
+  }
+
+  .ui.secondary.pointing.menu .brand.item {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .ui.secondary.pointing.menu .username.item {
+    flex-shrink: 1;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui.secondary.pointing.menu .item {
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+  }
+}
